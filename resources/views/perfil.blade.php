@@ -50,6 +50,33 @@ use Illuminate\Support\Facades\Auth;
             <button type="submit">Desactivar autenticación</button>
         </form>
     @endif
+
+    @if(auth()->user()->rol === 'admin')
+        <hr>
+        <h2>Panel de Administración</h2>
+        <ul>
+            <li>
+                <a href="{{ route('admin.productos.index') }}">Administrar productos</a>
+            </li>
+        </ul>
+    @endif
+    <hr>
+    
+    <h2>Cambiar contraseña</h2>
+    <form method="POST" action="/user/password">
+        @csrf
+        @method('PUT')
+        <label>Contraseña actual</label><br>
+        <input type="password" name="current_password" required>
+        <br><br>
+        <label>Nueva contraseña</label><br>
+        <input type="password" name="password" required>
+        <br><br>
+        <label>Confirmar nueva contraseña</label><br>
+        <input type="password" name="password_confirmation" required>
+        <br><br>
+        <button type="submit">Cambiar contraseña</button>
+    </form>
     <hr>
 
     <form method="POST" action="{{ route('logout') }}">

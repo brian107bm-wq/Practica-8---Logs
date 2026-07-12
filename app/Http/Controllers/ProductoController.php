@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Producto;
 use Illuminate\Http\Request;
+use App\Services\AuditoriaService;
 
 class ProductoController extends Controller
 {
@@ -28,7 +29,6 @@ class ProductoController extends Controller
         ]);
 
         $producto = Producto::create($request->all());
-
         return response()->json($producto, 201);
     }
 
@@ -46,9 +46,7 @@ class ProductoController extends Controller
     public function update(Request $request, string $id)
     {
         $producto = Producto::findOrFail($id);
-
         $producto->update($request->all());
-
         return response()->json($producto, 200);
     }
 
@@ -57,7 +55,17 @@ class ProductoController extends Controller
      */
     public function destroy(string $id)
     {
-        Producto::findOrFail($id)->delete();
+        $producto = Producto::findOrFail($id);
+
+        AuditoriaService::log(
+            'PRODUCTO_ELIMINADO',
+            [
+                'producto_id' => $producto->id,
+                'producto_nombre' => $producto->nombre,
+            ]
+        );
+
+        $producto->delete();
 
         return response()->json([
             'mensaje' => 'Producto eliminado correctamente.'

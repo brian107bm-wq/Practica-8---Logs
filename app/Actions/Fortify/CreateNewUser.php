@@ -31,12 +31,14 @@ class CreateNewUser implements CreatesNewUsers
                 'max:255',
                 Rule::unique(User::class),
             ],
+            'rol' => ['required', Rule::in(['admin', 'usuario'])],
             'password' => $this->passwordRules(),
         ])->validate();
 
         return User::create([
             'name' => $input['name'],
             'email' => $input['email'],
+            'rol' => $input['rol'],
             'password' => Hash::make($input['password']),
         ]);
     }

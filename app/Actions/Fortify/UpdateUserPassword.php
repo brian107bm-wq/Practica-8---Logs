@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\UpdatesUserPasswords;
+use App\Services\AuditoriaService;
 
 class UpdateUserPassword implements UpdatesUserPasswords
 {
@@ -31,5 +32,13 @@ class UpdateUserPassword implements UpdatesUserPasswords
         $user->forceFill([
             'password' => Hash::make($input['password']),
         ])->save();
+
+        Log::channel('audit')->info(
+            'CAMBIO_CONTRASEÑA',
+            [
+                'usuario' => auth()->user()->email,
+                'ip' => request()->ip(),
+            ]
+        );
     }
 }

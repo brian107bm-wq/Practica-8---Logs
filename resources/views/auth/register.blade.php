@@ -24,6 +24,14 @@
             <label>Confirmar contraseña</label><br>
             <input type="password" name="password_confirmation" required>
         </p>
+        <p>
+            <label>Rol</label><br>
+            <select name="rol" required>
+                <option value="usuario">Usuario</option>
+                <option value="admin">Administrador</option>
+            </select>
+        </p>
+        
         <button type="submit">Registrarse</button>
     </form>
 </body>

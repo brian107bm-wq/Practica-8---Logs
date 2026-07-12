@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SeguridadController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProductoWebController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -51,9 +52,14 @@ Route::get('/home', function () {
 
 Route::get('/login', function () {
     return view('auth.login');
-});
+})->name('login');
 
 // routes/web.php
 Route::middleware('throttle:login')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
+});
+
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::resource('admin/productos', ProductoWebController::class)
+        ->names('admin.productos');
 });
